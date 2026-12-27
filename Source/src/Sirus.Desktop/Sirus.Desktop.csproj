@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sirus.Core/Sirus.Core.csproj" />
+    <ProjectReference Include="../Sirus.Rotations/Sirus.Rotations.csproj" />
+    <InternalsVisibleTo Include="Sirus.Desktop.Tests" />
+  </ItemGroup>
+</Project>

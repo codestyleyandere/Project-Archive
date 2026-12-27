@@ -1,0 +1,2 @@
+# NuGet on Windows writes CRLF even when Git conversion is disabled for the original mockup.
+packages.lock.json whitespace=cr-at-eol

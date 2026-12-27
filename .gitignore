@@ -1,0 +1,8 @@
+/Build/
+/Source/**/bin/
+/Source/**/obj/
+/Source/**/TestResults/
+/Source/.vs/
+/Source/.packages/
+/Source/.tools/
+*.user
