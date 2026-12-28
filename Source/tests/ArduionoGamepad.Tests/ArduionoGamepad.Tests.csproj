@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Набор проверяет логику, форматы хранения и консольные примеры отдельно от интерфейса. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Копируем ту же ротацию, которую пользователь получает в комплекте примеров. -->
+    <None Include="../../Examples/support.rotation.json" Link="Examples/support.rotation.json" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+    <ProjectReference Include="../../src/ArduionoGamepad.Core/ArduionoGamepad.Core.csproj" />
+    <ProjectReference Include="../../src/ArduionoGamepad.Rotations/ArduionoGamepad.Rotations.csproj" />
+    <ProjectReference Include="../../src/ArduionoGamepad.Host/ArduionoGamepad.Host.csproj" />
+    <ProjectReference Include="../../src/ArduionoGamepad.Tools.OffsetProbe/ArduionoGamepad.Tools.OffsetProbe.csproj" />
+  </ItemGroup>
+</Project>

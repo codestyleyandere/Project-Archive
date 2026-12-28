@@ -1,6 +1,9 @@
 <Project>
+  <!-- Единые настройки семи проектов. Для изменения целевой среды начните с этого файла. -->
   <PropertyGroup>
     <TargetFramework>net8.0-windows</TargetFramework>
+    <Product>ArduionoGamepad</Product>
+    <Company>ArduionoGamepad</Company>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -10,8 +13,10 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <LangVersion>12.0</LangVersion>
     <Deterministic>true</Deterministic>
+    <!-- Зафиксированные версии и общий каталог пакетов нужны и для повторной сборки без сети. -->
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <RestorePackagesPath>$(MSBuildThisFileDirectory).packages</RestorePackagesPath>
+    <!-- Проекты по умолчанию публикуются в одноимённую папку. Окно задаёт свой путь в файле проекта. -->
     <PublishDir>$(MSBuildThisFileDirectory)../Build/$(MSBuildProjectName)/</PublishDir>
   </PropertyGroup>
 </Project>

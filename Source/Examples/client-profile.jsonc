@@ -1,0 +1,18 @@
+{
+  // Описание установки. Ваша копия лежит в Config рядом с программой.
+  // После правки откройте программу заново. Новая сборка эту копию не заменит.
+  "version": 1,
+  "name": "Пандария 5.4.8",
+  "expectedVersion": "5.4.8.18414",
+  "windowTitle": "World of Warcraft",
+  "productName": "World of Warcraft",
+
+  // Имена файлов в выбранной папке. Первое совпадение имеет приоритет.
+  "executables": [ "Wow-64-dev.exe", "Wow-64.exe", "WoW.exe" ],
+  "logDirectory": "Logs",
+  "connectionLog": "connection.log",
+  "combatLog": "WoWCombatLog.txt",
+
+  // Интервал от 1 до 60 секунд. Обновление включается кнопкой «Наблюдать».
+  "refreshSeconds": 2
+}

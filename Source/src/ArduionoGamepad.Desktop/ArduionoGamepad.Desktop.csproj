@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Имя программы и расположение выпуска задаются здесь. Точка входа окна находится в App.xaml.cs. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ArduionoGamepad</AssemblyName>
+    <RootNamespace>ArduionoGamepad.Desktop</RootNamespace>
+    <Title>ArduionoGamepad</Title>
+    <Description>Локальный тренажёр для WoW · профессии, ротации, PvE и PvP</Description>
+    <PublishDir>$(MSBuildThisFileDirectory)../../../Build/ArduionoGamepad/</PublishDir>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <!-- Только приложение объединяет экран, хранение данных и редактор ротаций. -->
+  <ItemGroup>
+    <ProjectReference Include="../ArduionoGamepad.Core/ArduionoGamepad.Core.csproj" />
+    <ProjectReference Include="../ArduionoGamepad.Rotations/ArduionoGamepad.Rotations.csproj" />
+    <InternalsVisibleTo Include="ArduionoGamepad.Desktop.Tests" />
+  </ItemGroup>
+</Project>

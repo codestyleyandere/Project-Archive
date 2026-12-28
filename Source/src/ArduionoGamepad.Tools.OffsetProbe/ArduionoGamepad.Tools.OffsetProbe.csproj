@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Локальная утилита проверяет каталог на встроенных примерах, работает отдельно от окна. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ArduionoGamepad.Core/ArduionoGamepad.Core.csproj" />
+  </ItemGroup>
+</Project>

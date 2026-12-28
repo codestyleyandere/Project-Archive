@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Консольные учебные примеры используют общую логику, окно WPF для них не требуется. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ArduionoGamepad.Core/ArduionoGamepad.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Логика и хранение не зависят от WPF. Тесты получают доступ к внутренним типам. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="ArduionoGamepad.Tests" />
+    <!-- Встроенные примеры доступны при запуске даже без папки Examples. -->
+    <EmbeddedResource Include="../../Examples/client-profile.jsonc" LogicalName="client-profile.jsonc" />
+    <EmbeddedResource Include="../../Examples/character-snapshot.txt" LogicalName="character-snapshot.txt" />
+    <None Include="../../../OFFSETS.md" Link="OFFSETS.md"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

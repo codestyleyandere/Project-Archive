@@ -1,36 +1,416 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sirus — Профессии</title>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArduionoGamepad · Эталон №11</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#e9eff6,#bdcbdc);min-height:100vh;color:#203047;font:14px "Segoe UI",sans-serif;padding:5vh 12px}main{max-width:860px;margin:auto;background:#f5f7fa;border:1px solid #a8b5c6;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px #20375930,0 3px 9px #20375918}header,footer,.line,nav,.row,.tools{display:flex;align-items:center;gap:10px}header,footer{padding:10px 16px;background:#e9eef5}header{border-bottom:1px solid #ccd5e0}header svg{background:#1766ba;border-radius:6px;padding:3px;color:white}.right{margin-left:auto}small,time,footer{font-size:13px;color:#596d86}button,select{font:inherit;color:inherit;border:1px solid #c4cfdd;background:white;border-radius:5px;padding:7px 12px;cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover{background:#edf5ff;border-color:#74a3db}button:disabled{opacity:.48;cursor:default}svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}header svg{width:25px;height:25px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:17px 18px 12px}.modes button{justify-content:flex-start;padding:11px 14px;font-weight:600;gap:12px}.modes svg{width:34px;height:34px;background:var(--t);color:var(--c);padding:5px;border-radius:6px}.modes .chosen{border-color:#176aca;background:#edf5ff;color:#114f98;box-shadow:inset 0 0 0 1px #176aca}.chosen:after{content:'✓';margin-left:auto}.tools{padding:0 18px 16px;flex-wrap:wrap}.tools select{flex:1}.primary{background:#1765bc;color:#fff;border-color:#155ba9;min-width:126px}.primary:hover{background:#115297}nav{border-block:1px solid #d4dce7;background:white;padding:0 16px;gap:4px;overflow:auto}nav button{border:0;border-radius:0;padding:12px 15px;white-space:nowrap}nav .chosen{color:#125eaf;box-shadow:inset 0 -3px #1765bc;font-weight:600}nav .chosen:after{display:none}section{padding:16px 18px;display:grid;gap:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{border:1px solid #d4dce7;background:white;border-radius:6px;overflow:hidden}h3{font-size:14px;margin:0;background:#edf2f8;padding:9px 14px;display:flex;gap:8px;align-items:center}h3 svg{color:#1765bc}.row{margin:0 14px;padding:9px 0;border-bottom:1px solid #edf0f5;justify-content:space-between}.row:last-child{border:0}.row span{color:#51647a}b{font-weight:600}.bar{height:6px;background:#e5ebf2;border-radius:4px;width:38%;overflow:hidden}.bar div{height:100%;background:#279668}.log{font:13px/1.75 Consolas,monospace;padding:10px 14px;max-height:200px;overflow:auto}.log time{margin-right:18px;font:inherit}.log b{color:#1562b4}footer{border-top:1px solid #d4dce7;flex-wrap:wrap}.dot{width:8px;height:8px;border-radius:50%;background:#218559}input{accent-color:#1765bc;width:16px;height:16px}.doc{padding:4px 18px;line-height:1.55} @media(max-width:670px){.grid{grid-template-columns:1fr}.modes button{flex-direction:column;padding:8px;font-size:12px}.chosen:after{display:none}.modes{gap:4px;padding:10px}.tools select{width:100%;flex-basis:75%}body{padding:8px}.tools{padding:10px}section{padding:10px}nav button{padding:10px}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#e9eff6,#bdcbdc);min-height:100vh;color:#203047;font:14px "Segoe UI",sans-serif;padding:4vh 12px}
+main{max-width:860px;margin:auto;background:#f5f7fa;border:1px solid #a8b5c6;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px #20375930,0 3px 9px #20375918}
+header,footer,.line,nav,.row,.tools,.switches,.sections{display:flex;align-items:center;gap:10px}
+header,footer{padding:10px 16px;background:#e9eef5}header{border-bottom:1px solid #ccd5e0}
+header>svg{background:#1766ba;border-radius:6px;padding:3px;color:white}
+.right{margin-left:auto}small,time,footer{font-size:13px;color:#596d86}
+#tag{background:#d8e7f9;color:#125eaf;font-size:12px;padding:3px 8px;border-radius:5px;font-weight:600}
+#tag.local{background:#d9efe7;color:#1c6652}
+button,select,input{font:inherit;color:inherit;border:1px solid #c4cfdd;background:white;border-radius:5px;padding:7px 12px}
+button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover{background:#edf5ff;border-color:#74a3db}button:disabled{opacity:.48;cursor:default}button:focus-visible{outline:2px solid #1765bc;outline-offset:-3px}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}header>svg{width:25px;height:25px}
+.modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:10px 18px}
+.modes button{position:relative;flex-direction:column;padding:2px;font-weight:600;font-size:13px;gap:1px;height:54px}
+.modes svg{width:27px;height:27px;background:var(--t);color:var(--c);padding:3px;border-radius:6px}
+.modes .chosen{border-color:#176aca;background:#edf5ff;color:#114f98;box-shadow:inset 0 0 0 1px #176aca}.modes .chosen:after{content:'✓';position:absolute;right:8px;top:8px}
+#farmOpen,.farmButton{font-size:13px;height:37px;padding:5px 8px}
+.profileFields{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.profileFields input,.profileFields select{min-width:0;flex:1}
+.profileFields button{font-size:13px;padding:5px 8px}
+.tools{padding:0 18px 10px}.tools select{flex:1;min-width:0;height:37px}
+.primary{background:#1765bc;color:#fff;border-color:#155ba9;min-width:126px}.primary:hover{background:#115297}
+nav{border-bottom:1px solid #d4dce7;background:white;padding:0 14px;gap:0;overflow:auto}
+nav button{border:0;border-radius:0;padding:0 12px;height:43px;white-space:nowrap}nav svg{color:#596d86;width:17px;height:17px}
+nav .utility{margin-left:auto}
+#moduleSettings{font-size:13px;background:transparent;border:0;color:#596d86;padding:5px 8px}
+#moduleSettings:hover,#moduleSettings[aria-pressed=true]{color:#1765bc;background:#f2f7fe}
+#who{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}
+.modules label{display:flex;gap:8px;align-items:center;padding:8px;font-size:13px;cursor:pointer}
+.modules input{accent-color:#1765bc;margin:0}
+nav .chosen{color:#125eaf;box-shadow:inset 0 -3px #1765bc;font-weight:600;background:#f2f7fe}
+nav .chosen svg{color:#1765bc}
+.switches{gap:0;background:white;padding:2px;border-radius:6px;border:1px solid #d4dce7}
+.switches button{font-size:13px;padding:6px 13px;border:0}.switches .chosen{background:#edf5ff;color:#125eaf;font-weight:600}
+section{padding:0 18px 10px;display:grid;gap:12px}
+section.other{padding-top:16px;min-height:474px;align-content:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+article{border:1px solid #d4dce7;background:white;border-radius:6px;overflow:hidden}
+h3{font-size:14px;margin:0;background:#edf2f8;padding:9px 14px;display:flex;gap:8px;align-items:center}h3 svg{color:#1765bc}
+.row{margin:0 14px;padding:8px 0;border-bottom:1px solid #edf0f5;justify-content:space-between}.row:last-child{border:0}
+.row span{color:#51647a}b,h3{font-weight:600}.bar{height:6px;background:#e5ebf2;border-radius:4px;width:38%;overflow:hidden}.bar div{height:100%;background:#279668}
+.log{font:13px/1.75 Consolas,monospace;padding:10px 14px;max-height:200px;overflow:auto}.log time{margin-right:18px;font:inherit}.log b{color:#1562b4}
+footer{border-top:1px solid #d4dce7;flex-wrap:wrap}.dot{width:8px;height:8px;border-radius:50%;background:#218559}
+input[type=checkbox]{accent-color:#1765bc;width:16px;height:16px}.help{padding:12px 14px;line-height:1.5}
+.link{color:#1765bc;border:0;font-size:13px;background:transparent;padding:0 4px}
+[hidden]{display:none!important}
+@media(max-width:814px){nav svg{display:none}nav{padding:0 8px}nav button{font-size:13px;height:40px;padding:0 10px}}
+@media(max-width:874px){
+ .modes button{font-size:12px;height:73px;gap:3px}
+ .modes svg{width:29px;height:29px}
+}
+@media(max-width:694px){
+ #place{display:none}
+ .grid{grid-template-columns:1fr}.modes{gap:4px;padding:10px}.tools{padding:0 10px 10px}section{padding:0 10px 10px}section.other{padding-top:10px}
+}
+@media(max-width:560px){.modes{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:590px){body{padding:6px}#who,.sections small{display:none}.tools{flex-wrap:wrap}.tools select{flex-basis:70%}}
 </style>
-<main><header><svg viewBox="0 0 24 24"><path d="M12 2L15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg><b>Sirus　·　Профессии</b><small>Демо</small><small class="right">Альдор　 /　 Паладин, 80</small></header>
-<div class="modes"></div><div class="tools"><label for="profile">Профиль</label><select id="profile"></select><button class="primary" id="run"></button><button id="stop">■　Стоп</button></div><nav></nav><section></section><footer><div class="dot"></div><b id="state"></b><span id="action"></span><span class="right">Демонстрационные данные</span></footer></main>
+</head>
+<body>
+<main>
+<header><svg viewBox="0 0 24 24"><path d="M12 2L15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg><b>ArduionoGamepad</b><small id="tag">Демо</small><small class="right" id="who"></small><button id="moduleSettings" onclick="go(7)">Настройки</button></header>
+<nav aria-label="Разделы"></nav>
+<div id="professions">
+  <div class="modes"></div>
+  <div class="tools"><label for="profile" id="place">Место</label><select id="profile" aria-label="Место"></select><button id="farmOpen" onclick="showProfiles()">Профили</button><button class="primary" id="run"></button><button id="stop">■　Стоп</button></div>
+</div>
+<section></section>
+<footer aria-live="polite"><div class="dot"></div><b id="state"></b><span id="action"></span><span id="hint" class="right"></span></footer>
+</main>
 <script>
-const $=s=>document.querySelector(s)
-const paths=['M3 20L15 8M5 5Q14 0 21 16L17 15Q12 7 5 5ZM2 21L6 20 4 17Z','M4 21L16 9M7 18C-1 5 15 7 21 3Q21 22 7 18ZM11 14V10M11 14H16','M2 12Q10 1 17 10L22 6 21 12 22 18 17 14Q10 23 2 12ZM7 11H7.3M11 7Q15 12 11 17','M4 21V18Q4 13 12 13T20 18V21M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7','M3 4H21V20H3ZM7 9L10 12 7 15M13 15H17','M8 5V19M16 5V19','M6 4L19 12 6 20Z']
+const $ = s => document.querySelector(s)
+const paths = [
+  "M3 20L15 8M5 5Q14 0 21 16L17 15Q12 7 5 5ZM2 21L6 20 4 17Z",
+  "M4 21L16 9M7 18C-1 5 15 7 21 3Q21 22 7 18ZM11 14V10M11 14H16",
+  "M2 12Q10 1 17 10L22 6 21 12 22 18 17 14Q10 23 2 12ZM7 11H7.3M11 7Q15 12 11 17",
+  "M4 21V18Q4 13 12 13Q20 13 20 18V21M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7",
+  "M3 4H21V20H3ZM7 9L10 12 7 15M13 15H17",
+  "M8 5V19M16 5V19",
+  "M6 4L19 12 6 20Z",
+  "M12 2L15 9 22 12 15 15 12 22 9 15 2 12 9 9Z",
+  "M6 6H18V18H6Z",
+  "M3 10A9 9 0 0 1 19 6L21 9M21 4V9H16M21 14A9 9 0 0 1 5 18L3 15M3 20V15H8",
+  "M8 3H16M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16",
+  "M12 4V20M4 12H20",
+  "M9 8H20V21H9ZM15 5V3H4V16H6",
+  "M4 16L16 4Q17 3 18 4L20 6Q21 7 20 8L8 20L3 21ZM14 6L18 10",
+  "M3 6H21M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17",
+  "M5 12L12 5L19 12M12 5V20",
+  "M5 12L12 19L19 12M12 19V4",
+  "M12 3V15M7 10L12 15L17 10M4 16V20H20V16",
+  "M12 15V3M7 8L12 3L17 8M4 16V20H20V16",
+  "M5 5L19 19M19 5L5 19",
+  "M4 12H20",
+  "M8 5H8.1M8 12H8.1M8 19H8.1M16 5H16.1M16 12H16.1M16 19H16.1",
+  "M4 12L10 18L20 6",
+  "M12 3L22 21H2ZM12 10V14M12 17V17.2",
+  "M21 12H3L10 5M3 12L10 19",
+  "M3 12H21L14 5M21 12L14 19",
+  "M4 11A8 8 0 1 1 6 18M4 5V11H10",
+  "M8 4H4V20H8M16 4H20V20H16M12 8V16M8 12H16",
+  "M6 9L12 15L18 9",
+  "M3 5H21V19H3ZM6 9H7M10 9H11M14 9H15M18 9H18.1M8 14H16",
+  "M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M12 2V7M12 17V22M2 12H7M17 12H22M12 12H12.1",
+  "M5 9Q5 5 9 5H15Q19 5 19 9V20H5ZM9 5V3H15V5M5 12H19M10 12V14H14V12",
+  "M3 3L7 4L18 15L15 18L4 7ZM14 19L19 14M17 17L21 21M14 9L19 4L21 3L20 7L16 11M5 14L10 19M7 17L3 21M6 15L9 12M9 18L12 15",
+  "M3 4H21V17H3ZM12 17V20M8 20H16",
+  "M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M9 9Q9 6 12 6Q15 6 15 9Q15 11 12 12V14M12 17H12.1",
+  "M3 4L8 2Q12 7 16 2L21 4 19 9Q16 12 19 15L21 20 16 22Q12 17 8 22L3 20 5 15Q8 12 5 9ZM9 12H15M12 9V15",
+  "M9 3L11 9 17 11 11 13 9 19 7 13 1 11 7 9ZM18 2V8M15 5H21M18 14V22M14 18H22",
+  "M8 5A3 3 0 1 1 2 5A3 3 0 1 1 8 5M22 19A3 3 0 1 1 16 19A3 3 0 1 1 22 19M8 5H17A3.5 3.5 0 0 1 17 12H7A3.5 3.5 0 0 0 7 19H16",
+  "M5 20L17 3Q20 0 22 3Q23 5 20 7L5 20ZM18 6L20 4M3 5Q12 1 12 8Q12 12 6 12Q1 12 2 17Q3 23 14 20Q21 18 21 13",
+  "M4 6H8M12 6H20M4 12H12M16 12H20M4 18H8M12 18H20M8 4H12V8H8ZM12 10H16V14H12ZM8 16H12V20H8Z"
+]
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'
 const data=[
 ['Горное дело','#97551e','#faead8',['Ледяная Корона · Саронит','Грозовая Гряда · Титан'],['Саронитовая жила','Титановая жила'],'Движение к жиле','Добыто руды','36 шт.','Обработано жил','14',['Искать богатые жилы','Добывать титан','Пропускать занятые жилы'],'Получено 2 ед. руды','Расстояние','24 м'],
 ['Травничество','#26754a','#dff2e5',['Низина Шолазар · Язык аспида','Грозовая Гряда · Ледошип'],['Язык аспида','Ледошип'],'Движение к растению','Собрано трав','48 шт.','Собрано растений','21',['Собирать редкие травы','Собирать кристаллизованную жизнь','Пропускать занятые растения'],'Собрано 3 ед. травы','Расстояние','16 м'],
-['Рыбалка','#156695','#dceefa',['Даларан · Фонтан','Борейская тундра · Побережье'],['Фонтан Даларана','Косяк борейского медузника'],'Ожидание поклёвки','Поймано рыбы','26 шт.','Забросов','31',['Обновлять наживку','Ловить только в косяках','Оповещать при потере удочки'],'Улов отправлен в сумку','Наживка','Яркая побрякушка']]
-const doc=['Основа — вариант №11. Светлое окно Windows шириной до 860 px. Фон #F5F7FA, белые панели, границы #D4DCE7, основной текст #203047.','Шрифт Segoe UI, 14 px. Подписи 13 px, журнал Consolas 13 px. Отступы 10–18 px, скругления 5–6 px.','Порядок элементов неизменен. Персонаж, профессия, профиль и управление, вкладки, рабочая область, строка состояния.','Синий #1765BC обозначает выбор и основное действие. Охра, зелёный и голубой отличают профессии. Каждая пиктограмма сопровождается текстом.','На вкладке обзора слева показываем персонажа, справа — показатели профессии, ниже — журнал с временем. Для рыбалки вместо расстояния показываем наживку.','Пауза, продолжение и остановка доступны на каждой вкладке. Статус всегда указан словами. При добавлении профессии сохраняем расположение общих элементов.']
-let m=0,t=0,profiles=[0,0,0],states=[0,0,0],flags=data.map(()=>[true,false,true,true]),events=[[],[],[]]
-const box=(i,h,s)=>'<article><h3>'+icon(i)+h+'</h3>'+s+'</article>',row=(k,v)=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>'
-function draw(){
-let d=data[m],p=profiles[m],s=states[m],target=d[4][p],status=['Работает','На паузе','Остановлено'][s]
-$('.modes').innerHTML=data.map((x,i)=>'<button style="--c:'+x[1]+';--t:'+x[2]+'" class="'+(m===i?'chosen':'')+'" onclick="m='+i+';draw()">'+icon(i)+x[0]+'</button>').join('')
-$('#profile').innerHTML=d[3].map(x=>'<option>'+x+'</option>').join('');$('#profile').selectedIndex=p
-$('#run').innerHTML=icon(s?6:5)+['Пауза','Продолжить','Запуск'][s];$('#stop').disabled=s===2
-$('nav').innerHTML=['Обзор','Настройки','Журнал','Стиль интерфейса'].map((x,i)=>'<button class="'+(i===t?'chosen':'')+'" onclick="t='+i+';draw()">'+x+'</button>').join('')
-let player=box(3,'Персонаж',row('Локация',d[3][p].split(' · ')[0])+'<div class="row"><span>Здоровье</span><div class="bar"><div style="width:82%"></div></div><b>82%</b></div>'+row('Свободно в сумках','18 из 80')+row('Время сеанса','00:18:42'))
-let stats=box(m,d[0],row(m===2?'Место ловли':'Цель',s===2?'—':target)+row(d[12],d[13])+row(d[6],d[7])+row(d[8],d[9]))
-let log=box(4,'Журнал событий','<div class="log">'+['18:41:58 '+d[11],'18:42:09 '+target,'18:42:12 '+d[5],...events[m]].slice(t===0?-3:0).map((x,i,l)=>'<div><time>'+x.slice(0,8)+'</time>'+(i===l.length-1?'<b>'+x.slice(9)+'</b>':x.slice(9))+'</div>').join('')+'</div>')
-let opts=box(m,d[0]+' · Параметры',[...d[10],'Останавливаться при заполнении сумок'].map((x,i)=>'<label class="row">'+x+'<input type="checkbox" '+(flags[m][i]?'checked':'')+' onchange="flags[m]['+i+']=this.checked"></label>').join(''))
-$('section').innerHTML=['<div class="grid">'+player+stats+'</div>'+log,opts,log,box(4,'Стандарт интерфейса · №11','<div class="doc">'+doc.map(x=>'<p>'+x+'</p>').join('')+'</div>')][t]
-$('#state').textContent=status;$('#action').textContent=s?'':d[5];$('.dot').style.background=['#218559','#b26b09','#788394'][s]
+['Рыбалка','#156695','#dceefa',['Даларан · Фонтан','Борейская тундра · Побережье'],['Фонтан Даларана','Косяк борейского медузника'],'Ожидание поклёвки','Поймано рыбы','26 шт.','Забросов','31',['Обновлять наживку','Ловить только в косяках','Оповещать при потере удочки'],'Улов отправлен в сумку','Наживка','Яркая побрякушка'],
+['Снятие шкур','#9a4e37','#fae5db',['Альдор · Воздаяние'],['Волк'],'Сбор после боя игрока','Туши / кожа','3 / 5','Добыча / пропуски','3 / 2',['Разрешить доступные чужие туши'],'Получено 2 ед. кожи','Зона','Сосновый бор'],
+['Портняжное дело','#976023','#faedd7',['Альдор · Воздаяние'],['Разбойник'],'Фарм ткани по маршруту','Добыча','3','Льняная ткань','6 шт.',['Собирать ткань'],'Льняная ткань +2','Зона','Старая дорога'],
+['Распыление','#7347a3','#eee5fa',['Альдор · Воздаяние'],['Лесной меч'],'Проверка вещей','Распылено вещей','1','Звёздная пыль','2',['Разрешить проверку наград за задания'],'Результат подтверждён','Источник','Тестовые сумки']]
+const jobIcons=[0,1,2,35,38,36]
+
+// Интерактивный эталон хранит состояние только в памяти открытой страницы.
+const names = ['Профессии','Ротации','Симулятор','PvE','PvP','Клиент','Справка']
+const symbols = [31,9,10,30,32,33,34]
+const localTabs = ['Обзор','Настройки','Журнал']
+const states = ['Работает','На паузе','Остановлено']
+const colors = ['#218559','#b26b09','#788394']
+const jobs = data.map((_,i) => ({profile:0, state:i<3?0:2, flags:i<3?[true,false,true,true]:[false], events:[]}))
+let processing=0, skinRoute=0
+let page=0, job=0, tab=0, clientTab=0, health=30, compare=false
+// Идентификаторы разделов и их дочерних пунктов сохраняются при скрытии соседей.
+const pveModes=['Фарм выбранных мобов','Фарм мобов по маршруту','Фарм подземелий по маршруту','Прокачка на квестах','Подземелья · только очередь','Подземелья · с группой','Прокачка до 40-го уровня']
+const pvpModes=['Помощник на поле боя','Серия полей боя','Арена']
+const children={0:data.map(d=>d[0]),3:pveModes,4:pvpModes}
+const hiddenKeys=new Set(['page2'])
+const has=(key,i)=>!hiddenKeys.has(key+i)
+const available=i=>has('page',i) && (!children[i] || children[i].some((_,n)=>has('item'+i+'.',n)))
+const go = i => { farm=null; page=available(i)?i:7; compare=false; draw() }
+$('#moduleSettings').innerHTML=icon(39)+'Настройки'
+function moduleOptions(){
+  footer('Настройки программы','','Разделы и режимы')
+  const group=(symbol,title,key,labels)=>box(symbol,title,'<div class="modules">'+labels.map((name,i)=>
+    '<label><input type="checkbox" data-key="'+key+i+'" '+(has(key,i)?'checked':'')+
+    ' onchange="changeModule(this)">'+name+'</label>').join('')+'</div>')
+  return '<div class="sections"><b>Настройки программы</b>'+
+    link('По умолчанию',"hiddenKeys.clear(); hiddenKeys.add('page2'); draw()")+'</div>'+
+    help('Профили сохраняются при скрытии. В макете выбор действует до перезагрузки страницы.')+
+    group(39,'Разделы','page',names)+group(31,'Профессии','item0.',children[0])+
+    group(30,'Режимы PvE','item3.',pveModes)+group(32,'Режимы PvP','item4.',pvpModes)
 }
-function record(x){events[m].push(new Date().toLocaleTimeString('ru-RU')+' '+x);draw()}
-$('#profile').onchange=e=>{profiles[m]=e.target.selectedIndex;record('Выбран профиль «'+data[m][3][profiles[m]]+'»')}
-$('#run').onclick=()=>{states[m]=states[m]?0:1;record(states[m]?'Пауза':data[m][5])}
-$('#stop').onclick=()=>{states[m]=2;record('Сеанс остановлен')}
+function changeModule(box){
+  if(box.checked)hiddenKeys.delete(box.dataset.key)
+  else hiddenKeys.add(box.dataset.key)
+  draw()
+}
+const box = (i,name,body,extra='') => '<article><h3>'+icon(i)+name+extra+'</h3>'+body+'</article>'
+const row = (key,value) => '<div class="row"><span>'+key+'</span><b>'+value+'</b></div>'
+const help = message => '<div class="help">'+message+'</div>'
+const link = (text,command) => '<button class="right link" onclick="'+command+'">'+text+'</button>'
+const chosen = yes => 'aria-pressed="'+yes+'" class="'+(yes?'chosen':'')+'"'
+function switches(items,index,command,note){
+  return '<div class="sections"><div class="switches">'+items.map((item,i) =>
+    '<button '+chosen(i===index)+' onclick="'+command+'='+i+';draw()">'+item+'</button>'
+  ).join('')+'</div><small class="right">'+note+'</small></div>'
+}
+function record(message){
+  const list=jobs[job].events
+  list.push(new Date().toLocaleTimeString('ru-RU')+' '+message)
+  draw()
+}
+function footer(state,action,note,color=''){
+  $('#state').textContent=state
+  $('#action').textContent=action
+  $('#hint').textContent=note
+  $('.dot').hidden=!color
+  $('.dot').style.background=color
+}
+function profession(){
+  const d=data[job], session=jobs[job], p=session.profile, s=session.state, target=d[4][p]
+  const shown=data.filter((_,i)=>has('item0.',i)).length
+  $('.modes').style.gridTemplateColumns='repeat('+shown+',minmax(0,1fr))'
+  $('.modes').innerHTML=data.map((x,i)=>!has('item0.',i)?'':
+    '<button style="--c:'+x[1]+';--t:'+x[2]+'" '+chosen(job===i)+' onclick="if(job>2 || '+i+'>2)tab=0;job='+i+';draw()">'+icon(jobIcons[i])+x[0]+'</button>'
+  ).join('')
+  $('#place').textContent=job<3?'Место':'Персонаж'
+  $('#profile').setAttribute('aria-label',$('#place').textContent)
+  $('#profile').innerHTML=d[3].map(name=>'<option>'+name+'</option>').join('')
+  $('#profile').selectedIndex=p
+  $('#run').innerHTML=icon(s?6:5)+['Пауза','Продолжить','Запуск'][s]
+  $('#stop').disabled=s===2
+  $('#run').disabled=job===5 && !processing
+  if(job>2) return craft(d,session)
+  const player=box(3,'Персонаж',row('Локация',d[3][p].split(' · ')[0])+
+    '<div class="row"><span>Здоровье</span><div class="bar"><div style="width:82%"></div></div><b>82%</b></div>'+
+    row('Свободно в сумках','18 из 80')+row('Время сеанса','00:18:42'))
+  const stats=box(job,d[0],row(job===2?'Место ловли':'Цель',s===2?'—':target)+
+    row(d[12],d[13])+row(d[6],d[7])+row(d[8],d[9]))
+  const events=['18:41:58 '+d[11],'18:42:09 '+target,'18:42:12 '+d[5],...session.events].slice(tab===0?-3:0)
+  const log=box(4,'Журнал событий','<div class="log">'+events.map((x,i,list)=>
+    '<div><time>'+x.slice(0,8)+'</time>'+(i===list.length-1?'<b>'+x.slice(9)+'</b>':x.slice(9))+'</div>'
+  ).join('')+'</div>',tab===0?link('Все события','tab=2;draw()'):'')
+  const flags=box(job,d[0]+' · Параметры',[...d[10],'Останавливаться при заполнении сумок'].map((x,i)=>
+    '<label class="row">'+x+'<input type="checkbox" '+(session.flags[i]?'checked':'')+
+    ' onchange="jobs[job].flags['+i+']=this.checked"></label>').join(''))
+  footer(states[s],s?'':d[5],'Демонстрационные данные',colors[s])
+  return switches(localTabs,tab,'tab',d[0]+'　·　Демо')+['<div class="grid">'+player+stats+'</div>'+log,flags,log][tab]
+}
+
+// У двух профессий отдельные входные данные. Числа и фильтры здесь иллюстрируют экран Windows.
+function craft(d,session){
+  const skin=job===3, cloth=job===4, s=session.state, icon=jobIcons[job]
+  const ready=skin || cloth || processing
+  const choice=cloth?row('Маршрут','Лагерь разбойников'):skin?
+    row('Способ','<select aria-label="Способ" onchange="skinRoute=this.selectedIndex;draw()"><option>После боя игрока</option><option '+(skinRoute?'selected':'')+'>Фарм кожи по маршруту</option></select>')+
+    (skinRoute?row('Маршрут','Охота у ручья'):row('Пример','Пять туш · три доступны')):
+    row('Обработка','<select aria-label="Обработка" onchange="processing=this.selectedIndex;draw()" '+(s===2?'':'disabled')+'>'+
+      ['Выключено','Разобрать сумки','Только новая добыча'].map((v,i)=>'<option '+(processing===i?'selected':'')+'>'+v+'</option>').join('')+'</select>')
+  const settings=box(icon,d[0],choice+help(cloth?'Старая дорога · Льняная ткань ×2 с цели':
+    skin?(skinRoute?'Тонкая кожа ×2 с цели':'После боя игрока · Сосновый бор · радиус 40 м'):
+      'Вещи из защищённых комплектов и избранное всегда исключены.'))
+  const details=cloth || skin && skinRoute?
+    box(37,'Схема маршрута',help(cloth?'Тропа → Застава → Склад → У костра':'Тропа → Поляна → Овраг → Ручей')):
+    skin?'':box(36,'Какие вещи распылять',row('Разрешить по фильтру','Лесной меч')+row('Никогда не распылять','Защищённые вещи'))
+  const stats=box(30,'Цель и результаты',row(cloth || skin && skinRoute?'Круги':skin?'Кожа · 5 ед.':'Разобрать выбранное',s===2?'—':'Пример')+
+    row(d[6],s===2?'0':d[7])+row(d[8],s===2?'0':d[9]))
+  const setup=box(icon,'Настройки',row(cloth?'Ткань':skin?'Цель по коже':'Разрешить',cloth?'Льняная ткань':skin?'5 ед.':'Лесной меч')+
+    '<label class="row">'+d[10][0]+'<input type="checkbox" '+(session.flags[0]?'checked':'')+
+    ' onchange="jobs[job].flags[0]=this.checked"></label>')
+  const events=box(4,'Журнал · тестовые события',help(session.events.join('<br>') || 'Пример ещё не запущен.'))
+  footer(states[s],s?'':d[5],'Демонстрационные данные',colors[s])
+  const banner='<article class="help">'+(ready?'✓　Готово к демонстрации':'Для начала выберите способ обработки.')+'</article>'
+  return switches(localTabs,tab,'tab',d[0]+'　·　Демо')+
+    [banner+'<div class="grid">'+settings+stats+'</div>'+details+events,setup,events][tab]
+}
+// Макет демонстрирует порядок и выбор точек. Полный редактор и хранение маршрутов есть в WPF.
+const examples=[
+  [['Поляна',12,50,'Бой'],['Овраг',69,18,'Бой'],['Ручей',69,82,'Бой']],
+  [['Вход',8,73,'Переход'],['Ворота',28,26,'Бой'],['Нижний зал',52,61,'Бой'],['Алтарь',73,20,'Босс'],['Выход',92,72,'Переход']]
+]
+let trialMode=0, matchMode=0, marker=-1
+function pathExample(index){
+  const points=examples[index]
+  const name=index?'Путь к хранителю':'Лесной круг'
+  const line=points.map(([_,x,y])=>4*x+16+','+(y*1.3+16)).join(' ')
+  const nodes=points.map(([label,x,y,kind],i)=>{
+    let fill=kind==='Бой'?'#a15b12':kind==='Босс'?'#7347a3':'#1765bc'
+    return '<g transform="translate('+(4*x+16)+' '+(y*1.3+16)+')">'+
+      (i===marker?'<circle r="15" stroke="#1765bc" fill="white"/>':'')+
+      '<circle r="12" fill="'+fill+'" stroke="white"/><text y="4" text-anchor="middle" stroke="none" fill="white">'+(i+1)+'</text></g>'
+  }).join('')
+  const drawing='<svg viewBox="0 0 432 162" style="width:100%;height:162px;background:#f5f8fc" aria-label="Схема">'+
+    '<polyline points="'+line+'" stroke="#6295cc" stroke-width="2"/>'+nodes+'</svg>'
+  const steps=points.map(([label,x,y,kind],i)=>row((i+1)+'. '+label,(marker===i?'●　':'')+kind)).join('')
+  return box(37,name,'<div class="grid help">'+drawing+'<div>'+steps+'</div></div>',
+    link('Шаг','marker=(marker+1)%'+points.length+';draw()'))+
+    box(4,'Точка маршрута',help((marker<0?'Старт':points[marker][0])+' · Демо. Редактор и сохранение доступны в приложении Windows.'))
+}
+// Локальный эталон демонстрирует запись в память страницы. Обмен файлами выполняет приложение.
+const sampleLists=new Map()
+let farm=null
+$('#farmOpen').innerHTML=icon(26)+'Профили'
+function showProfiles(mode=0){
+  const key=page===0?'job'+job+(job===3?'.'+skinRoute:''):page+'.'+mode
+  const title=page===0?data[job][0]:children[page][mode]
+  const current=page===0?data[job][3][jobs[job].profile]:title
+  if(!sampleLists.has(key))sampleLists.set(key,[])
+  farm={title,current,items:sampleLists.get(key),selected:0}
+  draw()
+}
+function profileExample(){
+  footer('Профили фарма','','Макет · до перезагрузки страницы')
+  const selected=farm.items[farm.selected]
+  return '<div class="sections"><b>Профили · '+farm.title+'</b>'+link('К занятию','farm=null;draw()')+'</div>'+
+    '<small>Альдор · Воздаяние</small>'+
+    box(13,'Текущие параметры',help(farm.current)+
+      '<div class="profileFields"><label for="preset">Новое имя</label><input id="preset" maxlength="64"><button class="primary" onclick="saveSample()">Сохранить как</button></div>')+
+    box(26,'Сохранённые профили · '+farm.items.length,selected?
+      '<div class="profileFields"><select id="presets" aria-label="Сохранённые профили" onchange="farm.selected=this.selectedIndex;draw()"></select><button class="primary" onclick="loadSample()">Загрузить</button></div>'+
+      help(selected.text)+
+      '<div class="profileFields"><input id="changeName" aria-label="Новое название" maxlength="64"><button onclick="saveSample(true)">Переименовать</button><button onclick="farm.items.splice(farm.selected,1);farm.selected=0;draw()">Удалить</button></div>':
+      help('Здесь пока нет профилей. Сохраните текущие параметры или выберите «Импорт».'),
+      '<small class="right">Импорт и экспорт в приложении</small>')+
+    '<small id="profileNote">Записи в макете действуют до перезагрузки страницы.</small>'
+}
+function saveSample(rename=false){
+  const name=$(rename?'#changeName':'#preset').value.trim()
+  if(!name || farm.items.some((p,i)=>(!rename || i!==farm.selected) && p.name.toLowerCase()===name.toLowerCase())){
+    $('#profileNote').textContent='Укажите свободное имя.'
+    return
+  }
+  if(rename)farm.items[farm.selected].name=name
+  else farm.selected=farm.items.push({name,text:farm.current,profile:jobs[job].profile,flags:[...jobs[job].flags],processing})-1
+  draw()
+}
+function loadSample(){
+  const p=farm.items[farm.selected]
+  if(page===0){
+    jobs[job].profile=p.profile
+    jobs[job].flags=[...p.flags]
+    if(job===5)processing=p.processing
+  }
+  farm=null
+  draw()
+}
+function workspace(){
+  if(farm)return profileExample()
+  const note='Эталон №11 · Пример'
+  if(page===7) return moduleOptions()
+  if(page===0){
+    if(!has('item0.',job)){job=data.findIndex((_,i)=>has('item0.',i));tab=0}
+    return profession()
+  }
+  if(page===1){
+    footer('Библиотека ротаций','','Профили хранятся на компьютере')
+    return box(3,'Персонаж и специализация',row('Профиль','Альдор · Воздаяние')+row('Ротация','Одна цель'))+
+      box(9,'Правила по приоритету',row('1. Защита','Моё здоровье ≤ 35%')+
+        row('2. Прерывание','Можно прервать заклинание цели')+row('3. Обычная атака','Без условий'),available(2)?link('Проверить','go(2)'):'')+
+      box(9,'Эффект в демо',row('Обычная атака','Урон цели · 100%')+
+        help('Для новых способностей по умолчанию выбран режим «Только совет».'))
+  }
+  if(page===2){
+    footer('Симулятор','','Ручные данные · Без отправки команд')
+    const low=health<=35
+    if(compare) return box(10,'Сравнение ротаций',
+      row('Текущее состояние',health+'% · Существо 85% · Ресурсы 70% / 3')+
+      help(low?'В версии Б защита выключена.':'При здоровье выше 35% обе версии выбирают атаку.'),
+      link('К состоянию','compare=false;draw()'))+
+      '<div class="grid">'+box(10,'Версия А',row('Действие',low?'Защита':'Обычная атака')+
+        row('Эффекты / время',low?'2 / 3 с':'1 / 1,5 с'))+
+      box(10,'Версия Б',row('Действие','Обычная атака')+row('Эффекты / время','1 / 1,5 с'))+'</div>'+
+      box(4,'Сохранённые шаги',help('Это иллюстрация. Сохранение набора доступно в приложении Windows.'))
+    return box(10,'Тестовое состояние',row('Здоровье персонажа',
+      '<input type="range" aria-label="Здоровье" min="1" max="100" value="'+health+'" onchange="health=+this.value;draw()">　'+health+'%')+
+      row('Цель','Противник · 4 м')+row('Прерываемое заклинание','Нет'),link('Сравнить','compare=true;draw()'))+
+      box(9,'Следующая способность',row('Выбрано',low?'Защита':'Обычная атака')+
+        help(low?'Здоровье не выше 35%.':'Здоровье выше 35%. Цель не произносит заклинание.'),available(1)?link('К ротациям','go(1)'):'')
+  }
+  if(page===3 || page===4){
+    const pve=page===3
+    footer('Остановлено',pve?'PvE · локальные примеры':'PvP · учебные матчи','Демонстрационные данные',colors[2])
+    const ready=pve?'<article class="help"><b style="color:#218559">✓　Готово к демонстрации</b>　 Целевые убийства · 3<br><small>Альдор　·　Воздаяние　·　Локальные тестовые события</small></article>':''
+    const options=children[page], shown=i=>has('item'+page+'.',i)
+    const selected=pve?trialMode:matchMode, current=shown(selected)?selected:options.findIndex((_,i)=>shown(i))
+    const modes='<div class="tools"><label for="trialMode">Режим '+names[page]+'</label><select id="trialMode" onchange="'+(pve?'trialMode':'matchMode')+'=+this.value;marker=-1;draw()">'+
+      options.map((v,i)=>!shown(i)?'':'<option value="'+i+'" '+(current===i?'selected':'')+'>'+v+'</option>').join('')+'</select><button class="farmButton" onclick="showProfiles('+current+')">'+icon(26)+'Профили</button></div>'
+    if(pve && (current===1 || current===2)) return modes+pathExample(current-1)
+    return modes+ready+'<div class="grid">'+box(symbols[page],pve?'Режим PvE':'Режим PvP',
+      row('Режим',options[current])+
+      row('Профиль','Альдор · Воздаяние')+row('Ротация','Одна цель'))+
+      box(30,pve?'Цель и результаты':'Задача отряда',row('Цель',pve?'Волк · 3':'Сопровождение')+
+      row(pve?'Цели / защита':'Карта',pve?'0 / 0':'Флаги')+row('Время','00:00'))+'</div>'+
+      (pve?'':'<div class="grid">'+box(3,'Союзники',row('Мира · лекарь','74%')+row('Выбрали · 2','Урон · нет'))+
+        box(30,'Противники',row('Яр · боец','83%')+row('Выбрали · 2','Урон · нет'))+'</div>')+
+      box(4,'Журнал · тестовые события',help('Запуск и пошаговое воспроизведение доступны в приложении Windows.'))
+  }
+  if(page===5){
+    footer('Только просмотр','','Данные клиента отделены от демо')
+    return switches(['Установка и журналы','Персонаж'],clientTab,'clientTab','Локальные данные')+
+      (clientTab===0 ? box(33,'Проверка установки',row('Версия клиента','5.4.8.18414')+
+        row('Окно WoW','Нет данных')+row('Файл журнала','connection.log')+
+        help('Эта страница показывает образец. Файлы и окна проверяются только в приложении Windows.')) :
+       box(3,'Снимок персонажа',help('Вне боя введите /agp в игре. В приложении вставьте строку или выберите файл персонажа.'))+
+       box(3,'Данные на момент снимка',row('Персонаж','Лира · 39 ур.')+row('Специализация','Паладин · Воздаяние')+
+         row('Локация','Нефритовый лес')+row('Здоровье','820 из 1000 · 82%')+row('Ресурс','Мана · 65 из 100')+
+         row('Версия клиента','5.4.8.18414')+row('Время снимка','27.12.2026 18:42:12'),'<small class="right">Демо · пример</small>'))
+  }
+  footer('Справка','','Интерфейс №11')
+  const hints=['Шесть занятий, включая кожу, ткань и распыление','Приоритет и эффект в демо','Сравнение двух ротаций',
+    'Фарм мобов и подземелий по маршруту','Выбор целей и урон','Установка, журналы и снимок персонажа']
+  return box(34,'С чего начать',hints.map((h,i)=>!available(i)?'':'<div class="row"><button onclick="go('+i+')">'+names[i]+'</button>'+h+'</div>').join('')+'<div class="row"><button onclick="go(7)">Настройки</button>Видимость разделов</div>')+
+    box(4,'Стандарт интерфейса · №11',help('Светлое окно Windows. Шрифт Segoe UI 14, подписи 13, журнал Consolas 13. Синий отмечает выбор и главное действие. Макет не подключается к игре и не сохраняет данные на диск.'))
+}
+function draw(){
+  $('#moduleSettings').setAttribute('aria-pressed',page===7)
+  $('nav').innerHTML=names.map((name,i)=>!available(i)?'':'<button '+chosen(page===i)+' onclick="go('+i+')">'+icon(symbols[i])+name+'</button>').join('')
+  const service=names.findIndex((_,i)=>i>=5 && available(i))
+  if(service>=0) $('nav button[onclick="go('+service+')"]').classList.add('utility')
+  $('#professions').hidden=page!==0 || !!farm
+  $('#tag').className=page===5?'local':''
+  $('#tag').textContent=page===5?'Только чтение':'Демо'
+  $('#who').textContent=page===7?'Настройки программы':page===5?'Пандария 5.4.8':page===6?'Справка по приложению':page===0?'Альдор　 /　 Паладин, 80':'Альдор　 /　 Воздаяние'
+  $('section').className=page===0 && !farm?'':'other'
+  $('section').innerHTML=workspace()
+  // Пользовательские названия выводим как текст, чтобы они не меняли разметку.
+  if(farm && $('#presets')){
+    for(const saved of farm.items)$('#presets').add(new Option(saved.name))
+    $('#presets').selectedIndex=farm.selected
+    $('#changeName').value=farm.items[farm.selected].name
+  }
+  if($('.log')) $('.log').scrollTop=$('.log').scrollHeight
+}
+$('#profile').onchange=e=>{
+  jobs[job].profile=e.target.selectedIndex
+  record('Выбран профиль «'+data[job][3][jobs[job].profile]+'»')
+}
+$('#run').onclick=()=>{
+  jobs[job].state=jobs[job].state?0:1
+  record(jobs[job].state?'Пауза':data[job][5])
+}
+$('#stop').onclick=()=>{jobs[job].state=2;record('Сеанс остановлен')}
 draw()
-</script></html>
+</script>
+</body>
+</html>

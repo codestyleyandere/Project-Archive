@@ -1,0 +1,7 @@
+## Interface: 50400
+## Title: ArduionoGamepad
+## Notes: Снимок персонажа по команде /agp для отдельного просмотра в Windows.
+## Version: 1.0
+## SavedVariablesPerCharacter: ArduionoGamepadSnapshot
+
+ArduionoGamepad.lua

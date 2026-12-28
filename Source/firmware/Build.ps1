@@ -1,3 +1,4 @@
+# Локальная проверка и сборка диагностического примера без записи на устройство.
 [CmdletBinding()]
 param([switch]$FetchTools)
 $ErrorActionPreference = 'Stop'
@@ -7,7 +8,8 @@ $tools = (New-Item -ItemType Directory -Path "$source/.tools" -Force).FullName
 $build = (New-Item -ItemType Directory -Path "$source/../Build/firmware" -Force).FullName
 $obj = (New-Item -ItemType Directory -Path "$PSScriptRoot/obj" -Force).FullName
 
-function Get-SirusToolArchive([string]$Uri, [string]$Folder, [string]$Hash) {
+# Только при явном запросе инструментов проверяем контрольную сумму перед распаковкой.
+function Get-ArduionoGamepadToolArchive([string]$Uri, [string]$Folder, [string]$Hash) {
     $path = Join-Path $tools ([IO.Path]::GetFileName($Uri))
     if (-not (Test-Path -LiteralPath $path)) {
         Invoke-WebRequest -Uri $Uri -OutFile $path -TimeoutSec 180
@@ -22,21 +24,22 @@ function Get-SirusToolArchive([string]$Uri, [string]$Folder, [string]$Hash) {
 }
 
 if ($FetchTools) {
-    Get-SirusToolArchive 'https://downloads.arduino.cc/cores/staging/avr-1.8.8.tar.bz2' core 'a234c2a43dcd01ce54be665806f183b8e6ec4e966d2e3e0c3358b63023d6390c'
-    Get-SirusToolArchive 'https://downloads.arduino.cc/tools/avr-gcc-7.3.0-atmel3.6.1-arduino7-i686-w64-mingw32.zip' gcc 'a54f64755fff4cb792a1495e5defdd789902a2a3503982e81b898299cf39800e'
-    Get-SirusToolArchive 'https://registry.npmjs.org/avr8js/-/avr8js-0.21.2.tgz' avr8js 'DF80665AB20C7A724E53F8CFF7938393D7A93CC80D4EC804C9350C210364717B1D342C6EE2ED1083CB44C0763429EB6CA144FFD624F4A1AF83FB29C7C7A37FD0'
+    Get-ArduionoGamepadToolArchive 'https://downloads.arduino.cc/cores/staging/avr-1.8.8.tar.bz2' core 'a234c2a43dcd01ce54be665806f183b8e6ec4e966d2e3e0c3358b63023d6390c'
+    Get-ArduionoGamepadToolArchive 'https://downloads.arduino.cc/tools/avr-gcc-7.3.0-atmel3.6.1-arduino7-i686-w64-mingw32.zip' gcc 'a54f64755fff4cb792a1495e5defdd789902a2a3503982e81b898299cf39800e'
+    Get-ArduionoGamepadToolArchive 'https://registry.npmjs.org/avr8js/-/avr8js-0.21.2.tgz' avr8js 'DF80665AB20C7A724E53F8CFF7938393D7A93CC80D4EC804C9350C210364717B1D342C6EE2ED1083CB44C0763429EB6CA144FFD624F4A1AF83FB29C7C7A37FD0'
 }
 $bin = "$tools/gcc/bin"
 $core = "$tools/core/cores/arduino"
 if (-not (Test-Path "$bin/avr-g++.exe") -or -not (Test-Path "$core/Arduino.h") -or
     -not (Test-Path "$tools/avr8js/package.json")) { throw 'Run Build.ps1 -FetchTools first.' }
 
+# Ненулевой код должен прерывать сборку, иначе можно принять старый объект за новый.
 function Invoke-AvrCommand([string]$Tool) {
     & "$bin/$Tool.exe" @args
     if ($LASTEXITCODE -ne 0) { throw "$Tool failed with code $LASTEXITCODE" }
 }
 
-# The Leonardo board definition provides ATmega32U4, 16 MHz and the stock serial core.
+# В профиле Leonardo заданы ATmega32U4, частота 16 МГц и штатная поддержка последовательного порта.
 $board = @{}
 Get-Content -LiteralPath "$tools/core/boards.txt" | ForEach-Object {
     if ($_ -match '^leonardo\.build\.(\w+)=(.*)$') { $board[$Matches[1]] = $Matches[2] }
@@ -49,11 +52,13 @@ $arduino = @("-DF_CPU=$($board.f_cpu)", '-DARDUINO=10819', '-DARDUINO_ARCH_AVR',
     "-DARDUINO_$($board.board)", "-DUSB_VID=$($board.vid)", "-DUSB_PID=$($board.pid)",
     "-I$core", "-I$tools/core/variants/$($board.variant)")
 
+# Сначала выполняем тест разбора в эмуляторе. Он завершает работу с номером сбойной проверки.
 Invoke-AvrCommand 'avr-g++' @base @cpp @strict "$PSScriptRoot/tests/parser.cpp" -o "$obj/parser.elf"
 Invoke-AvrCommand 'avr-objcopy' -O binary -R .eeprom "$obj/parser.elf" "$obj/parser.bin"
 & node "$PSScriptRoot/tests/run.cjs" "$obj/parser.bin"
 if ($LASTEXITCODE -ne 0) { throw 'AVR simulation failed' }
 
+# После тестов собираем отдельный диагностический образ из скетча и стандартного ядра.
 $objects = @()
 foreach ($unit in (Get-ChildItem -LiteralPath $core -File | Sort-Object Name)) {
     $output = "$obj/$($unit.Name).o"
